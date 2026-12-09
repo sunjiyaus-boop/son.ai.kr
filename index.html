@@ -113,6 +113,9 @@
   .ad{border:2px dashed var(--line); border-radius:14px; padding:16px 18px; margin:22px 0; background:var(--surface);}
   .ad .lab{display:inline-block; font-weight:900; font-size:.8rem; border:2px solid var(--muted); color:var(--muted); border-radius:6px; padding:0 .5em; margin-bottom:6px;}
   .ad b{display:block; font-size:1.05rem;} .ad span.who{color:var(--muted); font-size:.9rem;}
+  .ad .go{display:flex; width:fit-content; align-items:center; min-height:48px; margin-top:10px; padding:.3em 1.1em; border:3px solid var(--ink); border-radius:999px; font-weight:900; text-decoration:none; color:var(--ink); background:var(--surface);}
+  .ad .go:hover,.ad .go:focus{text-decoration:underline; text-decoration-thickness:3px;}
+  footer .ad{margin:0 0 16px;}
 
   .empty{padding:30px 0; font-size:1.1rem;}
 
@@ -245,6 +248,7 @@
 
 <footer>
   <div class="wrap">
+    <div id="footAd"></div>
     <div><b>국제 장애인신문</b> · 모두가 읽고, 보고, 듣는 뉴스</div>
     <div id="footReg"></div>
     <div>청소년보호책임자: 유선경 · 고객문의: 050-7369-0119</div>
@@ -296,7 +300,9 @@ function renderNav(){
 }
 function adHTML(ad){
   if(!ad) return "";
-  return `<aside class="ad" aria-label="광고"><span class="lab">광고</span><b>${esc(ad.text)}</b><span class="who">${esc(ad.advertiser)}</span></aside>`;
+  const u = safeUrl(ad.url);
+  const go = u ? `<a class="go" href="${esc(u)}" target="_blank" rel="noopener sponsored">${esc(ad.linkText||"홈페이지 바로가기")} (새 창)</a>` : "";
+  return `<aside class="ad" aria-label="광고: ${esc(ad.advertiser)}"><span class="lab">광고</span><b>${esc(ad.text)}</b><span class="who">${esc(ad.advertiser)}</span>${go}</aside>`;
 }
 function itemHTML(a, i, total){
   const isCol = a.type==="column";
@@ -345,6 +351,7 @@ function listHTML(){
   const startNo = all ? 2 : 1, total = vis.length;
   const items = rest.map((a,k)=> itemHTML(a, startNo+k, total) + (all && k===4 && A.rect ? `<li style="list-style:none">${adHTML(A.rect)}</li>` : ""));
   html += `<ol class="list" aria-label="기사 목록">${items.join("")}</ol>`;
+  if(all) html += adHTML(A.bottom);
   return html;
 }
 function detailHTML(a){
@@ -364,6 +371,7 @@ function detailHTML(a){
       ${a.dek?`<p class="dek">${esc(a.dek)}</p>`:""}
       <div class="body">${String(a.body||"").split(/\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join("")}</div>
       ${orig}
+      ${adHTML((EDITION.ads||{}).article)}
       <nav class="pager" aria-label="다른 기사">
         ${prev?`<a class="btn" href="#a/${encodeURIComponent(prev.id)}">← 이전 기사<br>${esc(prev.headline)}</a>`:""}
         ${next?`<a class="btn" href="#a/${encodeURIComponent(next.id)}">다음 기사 →<br>${esc(next.headline)}</a>`:""}
@@ -389,6 +397,7 @@ function renderTop(){
   document.getElementById("today").textContent =
     new Date().toLocaleDateString("ko-KR",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
   document.getElementById("footReg").textContent = EDITION.regNo||"";
+  { const fa=document.getElementById("footAd"); if(fa) fa.innerHTML = adHTML((EDITION.ads||{}).footer); }
 }
 
 /* ───── 소리로 읽기 ───── */
