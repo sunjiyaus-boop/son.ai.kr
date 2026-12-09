@@ -133,7 +133,7 @@
   "leader": {
    "advertiser": "연세손치과",
    "text": "튼튼한 치아가 건강의 시작입니다. 연세손치과가 함께합니다.",
-   "url": "https://www.son.ai.kr",
+   "url": "https://sondental.co.kr",
    "linkText": "연세손치과 홈페이지 바로가기"
   },
   "rect": {
@@ -147,13 +147,13 @@
   "article": {
    "advertiser": "연세손치과",
    "text": "치아가 불편하신가요? 연세손치과 홈페이지에서 진료 안내를 확인하세요.",
-   "url": "https://www.son.ai.kr",
+   "url": "https://sondental.co.kr",
    "linkText": "연세손치과 홈페이지 바로가기"
   },
   "footer": {
    "advertiser": "연세손치과",
    "text": "모두를 위한 신문, 연세손치과가 응원합니다.",
-   "url": "https://www.son.ai.kr",
+   "url": "https://sondental.co.kr",
    "linkText": "연세손치과 홈페이지 바로가기"
   }
  },
@@ -161,6 +161,6 @@
   "id": "ad1",
   "advertiser": "연세손치과",
   "text": "연세손치과가 함께합니다. 튼튼한 치아가 건강의 시작입니다.",
-  "url": "https://www.son.ai.kr"
+  "url": "https://sondental.co.kr"
  }
 }
